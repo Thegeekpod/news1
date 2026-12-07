@@ -104,7 +104,7 @@ class HomeController extends Controller
 
     public function videos()
     {
-        $videos = Video::latest()->paginate(12);
+        $videos = Video::latest()->paginate(30);
         return view('videos', compact('videos'));
     }
 
