@@ -194,8 +194,8 @@ function initBookmarkDrawer() {
       const link = saveBtn.dataset.url || 'article.html';
       toggleBookmark({ title, link });
       saveBtn.classList.toggle('bookmarked');
-      saveBtn.innerHTML = saveBtn.classList.contains('bookmarked') 
-        ? '<i class="fas fa-bookmark" style="color: var(--brand-red);"></i>' 
+      saveBtn.innerHTML = saveBtn.classList.contains('bookmarked')
+        ? '<i class="fas fa-bookmark" style="color: var(--brand-red);"></i>'
         : '<i class="far fa-bookmark"></i>';
     }
   });
@@ -236,7 +236,7 @@ function renderSavedBookmarks() {
   `).join('');
 }
 
-window.removeBookmark = function(index) {
+window.removeBookmark = function (index) {
   let bookmarks = getBookmarks();
   bookmarks.splice(index, 1);
   localStorage.setItem('news1_bookmarks', JSON.stringify(bookmarks));
@@ -257,7 +257,8 @@ function initVideoModal() {
   videoCards.forEach(card => {
     card.addEventListener('click', () => {
       const videoSrc = card.dataset.video || 'https://www.youtube.com/embed/dQw4w9WgXcQ';
-      videoFrame.src = videoSrc + '?autoplay=1';
+      const separator = videoSrc.includes('?') ? '&' : '?';
+      videoFrame.src = videoSrc + separator + 'autoplay=1';
       videoModal.classList.add('active');
     });
   });

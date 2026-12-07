@@ -23,4 +23,22 @@ class Video extends Model
         }
         return asset($value);
     }
+
+    public function getTitleAttribute()
+    {
+        return $this->attributes['title_bn'] ?? null;
+    }
+
+    public function getYoutubeEmbedUrlAttribute()
+    {
+        if (empty($this->youtube_url)) {
+            return null;
+        }
+
+        if (preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?|shorts|live)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $this->youtube_url, $match)) {
+            return 'https://www.youtube.com/embed/' . $match[1];
+        }
+
+        return $this->youtube_url;
+    }
 }
