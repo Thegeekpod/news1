@@ -101,35 +101,6 @@
         @endif
       </div>
     </section>
-
-    <!-- 2. Sports News Block -->
-    <section class="category-section-container theme-sports">
-      <div class="section-header">
-        <h2 class="section-title"><i class="fas fa-running"></i> খেলাধুলো (Sports)</h2>
-        <a href="{{ route('category.show', 'sports') }}" class="view-all-link">স্পোর্টস বুলেটিন <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="cards-2col-grid">
-        @if(isset($sportsArticles) && $sportsArticles->isNotEmpty())
-          @foreach($sportsArticles->take(2) as $article)
-            <div class="news-horizontal-card">
-              <div class="card-thumb">
-                <img src="{{ $article->thumbnail_url ?? 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=300&q=80' }}"
-                  alt="{{ $article->title }}">
-              </div>
-              <div>
-                <h3 class="card-title"><a href="{{ route('article.show', $article->slug) }}">{{ $article->title }}</a></h3>
-                <div class="card-meta">{{ $article->category->name_bn ?? 'খেলা' }} • {{ BengaliHelper::toBengaliTime($article->published_at) }}</div>
-              </div>
-            </div>
-          @endforeach
-        @else
-          <div class="empty-news-notice" style="grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--text-muted, #64748b); background: var(--bg-surface-subtle, #f8fafc); border-radius: var(--radius-md, 8px); border: 1px dashed var(--border-color, #cbd5e1); font-size: 0.95rem;">
-            <i class="fas fa-running" style="margin-right: 8px; color: var(--brand-red, #e11d48);"></i> এই মুহূর্তে খেলাধুলোর কোনো খবর পাওয়া যায়নি।
-          </div>
-        @endif
-      </div>
-    </section>
-
     <!-- 3. Video News Gallery Section (Dark Aesthetic) -->
     <section class="dark-section-banner">
       <div class="section-header">
@@ -158,6 +129,35 @@
         @endif
       </div>
     </section>
+    <!-- 2. Sports News Block -->
+    <section class="category-section-container theme-sports">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-running"></i> খেলাধুলো (Sports)</h2>
+        <a href="{{ route('category.show', 'sports') }}" class="view-all-link">স্পোর্টস বুলেটিন <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="cards-2col-grid">
+        @if(isset($sportsArticles) && $sportsArticles->isNotEmpty())
+          @foreach($sportsArticles->take(2) as $article)
+            <div class="news-horizontal-card">
+              <div class="card-thumb">
+                <img src="{{ $article->thumbnail_url ?? 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=300&q=80' }}"
+                  alt="{{ $article->title }}">
+              </div>
+              <div>
+                <h3 class="card-title"><a href="{{ route('article.show', $article->slug) }}">{{ $article->title }}</a></h3>
+                <div class="card-meta">{{ $article->category->name_bn ?? 'খেলা' }} • {{ BengaliHelper::toBengaliTime($article->published_at) }}</div>
+              </div>
+            </div>
+          @endforeach
+        @else
+          <div class="empty-news-notice" style="grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--text-muted, #64748b); background: var(--bg-surface-subtle, #f8fafc); border-radius: var(--radius-md, 8px); border: 1px dashed var(--border-color, #cbd5e1); font-size: 0.95rem;">
+            <i class="fas fa-running" style="margin-right: 8px; color: var(--brand-red, #e11d48);"></i> এই মুহূর্তে খেলাধুলোর কোনো খবর পাওয়া যায়নি।
+          </div>
+        @endif
+      </div>
+    </section>
+
+
 
     <!-- 4. International News Block -->
     <section class="category-section-container theme-world">
